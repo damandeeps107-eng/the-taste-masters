@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>THE TASTE MASTERS | The Art of Vegetarian Mastery</title>
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1c1b1b",
+                        "outline-variant": "#4d4635",
+                        "surface-dim": "#131313",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-tint": "#e9c349",
+                        "surface-bright": "#3a3939",
+                        "tertiary-container": "#b5b3ad",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "on-surface-variant": "#d0c5af",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "outline": "#99907c",
+                        "tertiary-fixed": "#e5e2db",
+                        "primary-fixed": "#ffe088",
+                        "on-secondary": "#313030",
+                        "secondary-container": "#474746",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#474742",
+                        "surface-container": "#201f1f",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-primary-container": "#554300",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#735c00",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "on-tertiary": "#31312c",
+                        "secondary-fixed": "#e5e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-tertiary-container": "#464540",
+                        "surface-container-highest": "#353534",
+                        "background": "#131313",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#241a00",
+                        "on-primary": "#3c2f00",
+                        "on-background": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "primary-container": "#d4af37",
+                        "primary": "#f2ca50",
+                        "tertiary": "#d1cec8",
+                        "on-secondary-container": "#b7b5b4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "md": "24px",
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "xs": "4px"
+      },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Manrope"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-sm": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background selection:bg-primary selection:text-on-primary">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base transition-all duration-500" id="main-header">
+    <div class="flex items-center gap-gutter">
+        <h1 class="font-display-lg text-headline-sm md:text-headline-md text-primary tracking-tighter cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">THE TASTE MASTERS</h1>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-lg">
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-primary hover:opacity-85 transition-opacity" href="#philosophy">The Philosophy</a>
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#atmosphere">The Atmosphere</a>
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#menu">Seasonal Menu</a>
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#booking">Reservations</a>
+    </nav>
+    
+    <div class="flex items-center gap-md">
+        <a href="#booking" class="hidden sm:inline-block gold-border-btn px-md py-sm font-label-caps text-label-caps uppercase tracking-widest text-center">
+            RESERVATIONS
+        </a>
+        
+        <!-- Hamburger Button -->
+        <button class="lg:hidden text-primary p-2 flex items-center justify-center focus:outline-none" id="hamburger-btn">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" id="mobile-nav-backdrop"></div>
+<div class="fixed top-0 right-0 h-full w-[280px] bg-surface-container-low z-50 border-l border-outline-variant/20 shadow-2xl p-lg flex flex-col gap-lg transform translate-x-full transition-transform duration-300 ease-out" id="mobile-nav-drawer">
+    <div class="flex justify-between items-center pb-base border-b border-outline-variant/10">
+        <h3 class="font-display-lg text-primary text-headline-sm">NAVIGATION</h3>
+        <button class="text-primary p-1" id="close-drawer-btn">
+            <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+    </div>
+    <nav class="flex flex-col gap-md text-left mt-base">
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface hover:text-primary transition-colors py-2 border-b border-outline-variant/5" href="#philosophy" id="mobile-link-philosophy">The Philosophy</a>
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface hover:text-primary transition-colors py-2 border-b border-outline-variant/5" href="#atmosphere" id="mobile-link-atmosphere">The Atmosphere</a>
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface hover:text-primary transition-colors py-2 border-b border-outline-variant/5" href="#menu" id="mobile-link-menu">Seasonal Menu</a>
+        <a class="font-label-caps text-label-caps uppercase tracking-widest text-primary transition-colors py-2 border-b border-outline-variant/5" href="#booking" id="mobile-link-booking">Reservations</a>
+    </nav>
+    <div class="mt-auto">
+        <p class="font-label-caps text-[10px] text-outline text-center uppercase tracking-widest">THE TASTE MASTERS</p>
+    </div>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFUDbWhYAbwXBXwMhlwLZoIVPB9NKn53u0STDyjrRDKK5CcC-lmO0Qyalkmpomd5gPFbhei1Xjd659frji5BDFjdF-W5hyJN_fqoX3GLX35H7kH3JWnkvttZ87nXwFJvdfIWq3Scbt_z8Se5xUQA2VvLmLtD5dcinvri7SU0qqZZYg8HLTf25BKwHyJ6Gfwv6SQtmZZyaEcG0XLiVQNJJUyJyvIDbJ2zVAuKEeGL0DNQYy_Osq8n9BBiG7UkeEICUQPmiwGr0YYRV7')"></div>
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+        <div class="relative z-10 text-center px-margin-mobile max-w-5xl">
+            <p class="font-label-caps text-label-caps text-primary mb-md tracking-[0.4em] uppercase opacity-0 translate-y-4 transition-all duration-1000 delay-300" id="hero-sub">Defining the Future of Fine Dining</p>
+            <h2 class="font-display-lg text-[48px] md:text-[84px] leading-tight text-white mb-lg tracking-tight opacity-0 translate-y-4 transition-all duration-1000 delay-500" id="hero-title">
+                THE ART OF <br/>
+                <span class="text-stroke-gold">VEGETARIAN MASTERY</span>
+            </h2>
+            <div class="flex flex-wrap justify-center gap-gutter opacity-0 translate-y-4 transition-all duration-1000 delay-700" id="hero-btns">
+                <a href="#menu" class="gold-border-btn px-xl py-md font-label-caps text-label-caps uppercase tracking-[0.2em] inline-block">Discover the Menu</a>
+                <a href="#booking" class="bg-white/5 backdrop-blur-md border border-white/10 text-white px-xl py-md font-label-caps text-label-caps uppercase tracking-[0.2em] hover:bg-white/10 transition-colors inline-block">Book Experience</a>
+            </div>
+        </div>
+        <div class="absolute bottom-lg left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <span class="material-symbols-outlined text-white">expand_more</span>
+        </div>
+    </section>
+
+    <!-- Atmosphere Section -->
+    <section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface" id="atmosphere">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-xl gap-md">
+                <div class="max-w-2xl text-left">
+                    <p class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-sm">The Environment</p>
+                    <h3 class="font-display-lg text-display-lg text-white">Atmosphere &amp; Soul</h3>
+                </div>
+                <p class="font-body-lg text-on-surface-variant max-w-sm text-left">A sanctuary of understated luxury, where every detail is designed to elevate the culinary journey.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[300px] md:auto-rows-[400px]">
+                <div class="md:col-span-7 bg-surface-container-high overflow-hidden group relative">
+                    <img alt="Sophisticated Dining Hall" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5HX7KKVXqLpsKnK-jEvcZQiGEj1VFdJ1eJcpNujyNx4SwnkTodL7j2eL7KuLVIDLuYLZbVYidiXxo3Byv4owTIa77GJSg3BfC7aH4QYQOCpjR1x5pfvpTM-VEupw0OiBoXKe6HNVDWs7IzRn8_3tEhuIg3O5lRLEvGY7ZLZvjeoSgKSp8uWEm68nLyXY5v3tCrzhTj8F6bKRaFrg7U9whmt6iQkiE2KTlswpEnRWBKeYUnRLwE6lF35Y0djvcJnOv46qY-jfrFX8p"/>
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="md:col-span-5 flex flex-col justify-center p-lg border border-outline-variant/20 bg-surface-container text-left">
+                    <h4 class="font-headline-sm text-primary mb-sm">Unrivaled Sophistication</h4>
+                    <p class="font-body-md text-on-surface-variant">Our space combines architectural precision with warm, ambient textures to create a private haven for the discerning palate.</p>
+                </div>
+                <div class="md:col-span-4 bg-surface-container-high overflow-hidden group">
+                    <img alt="Premium Glassware" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbeZmkpr8fWZkncrO0Y6rbBiY6o7skQuFwNxC8988rv0yDFINfl9cbotMvCUJIz9Z6nZqrNrNPuwBf6Xs1UGYHJTVbwuYe9UAYSP4g_m4SbM8drOIh4IAu2JSbe7Zd4i_r1-BwIxQNtsbfQIrjGT2C3BnWMjBGPa8j6byB7g6u6iHszI5TMuB3GobBE4d8KmjBUaZTPyboNuyfJY67U1WBUMV6UinU6Ooy-bTowjdCWu77t-S_sYK8CvIxggGeiTT886NPv1rP1f0O"/>
+                </div>
+                <div class="md:col-span-8 bg-surface-container-high overflow-hidden group relative">
+                    <img alt="Artisanal Bar Area" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXDMTSfLWDO4FtPPGi2OUPrT3k7J2aI3NuvV0GAEKL0EXevAnkQcvK6b_RcsCVuQkyjD3xUayPuDYk_4lArkCHyTsCw4c9zbolloeufjzMvtkdJJL1-kue2XfxGUWivDl84MCjoBX41W9Tv0f7Nh2o68kUkUjV7JL_OpZRmmjdfgyc9MnPBewuoS4RlvInq7A_C2Ghl_T_iicCGDrAR4bxU_NG_S0SWbiV1nWOsutoHpI0LxAZQaPMe0rckuG-Y8zJoBljb4rbIFQt"/>
+                    <div class="absolute bottom-lg left-lg">
+                        <p class="font-label-caps text-label-caps text-white uppercase tracking-[0.3em]">The Spirits Library</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="py-xl bg-surface-container-lowest" id="philosophy">
+        <div class="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+                <div class="space-y-lg text-left">
+                    <div>
+                        <p class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-sm">Our Essence</p>
+                        <h3 class="font-display-lg text-display-lg text-white mb-md">Farm-to-Table, <br/>Refined.</h3>
+                        <p class="font-body-lg text-on-surface-variant leading-relaxed">We source exclusively from heritage farms and biodynamic gardens. Each ingredient is selected at the height of its seasonal expression, ensuring a purity of flavor that is as profound as it is natural.</p>
+                    </div>
+                    <div class="pt-md border-t border-outline-variant/30">
+                        <h4 class="font-headline-sm text-white mb-sm">Artisanal Preparation</h4>
+                        <p class="font-body-md text-on-surface-variant">Our chefs utilize ancient techniques—from precision fermentation to open-hearth smoking—to transform humble vegetables into masterpieces of texture and depth.</p>
+                    </div>
+                    <button class="gold-border-btn px-lg py-md font-label-caps text-label-caps uppercase tracking-widest">Explore Our Process</button>
+                </div>
+                <div class="relative aspect-square">
+                    <div class="absolute inset-0 border border-primary/20 -translate-x-4 translate-y-4"></div>
+                    <img alt="Artisanal Vegetables" class="w-full h-full object-cover relative z-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJLAykdWBg8EnOT8VDFQ0eBFVg6jKW9WrobvLn6dxFiJfg5aaW2_JAMqtNSZelrmCd3sGEIg0c5Ifq-0pjFP4qERTJm_BXOT0AaNaHG7HOVVgkW6mjBY0KuoWVr_31382EsxFW5ngjb9459KdIcCNlJSXiaL10bxgKtUcQHJMfJUr1fZrYixcBV1N_1DviVLDH1c2foKBRlfNVgClVMYAzJWIJgGELCSUqs674Y7RpWCoOlLEba7cA03AXtfsvyLbyuGTqtgP7D3kI"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlight Section -->
+    <section class="py-xl bg-surface" id="menu">
+        <div class="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="text-center mb-xl">
+                <h3 class="font-display-lg text-display-lg text-white mb-sm">Seasonal Signatures</h3>
+                <div class="w-16 h-[1px] bg-primary mx-auto mb-md"></div>
+            </div>
+            <div class="space-y-base text-left">
+                <div class="group flex items-center justify-between py-md border-b border-outline-variant/20 hover:bg-surface-bright/10 px-base transition-all">
+                    <div class="flex items-center gap-md">
+                        <span class="font-label-caps text-outline text-xs">01</span>
+                        <div>
+                            <h5 class="font-headline-sm text-white group-hover:text-primary transition-colors">Heirloom Carrot Tartare</h5>
+                            <p class="font-body-md text-on-surface-variant">Smoked almond cream, pickled mustard seeds, carrot top pesto.</p>
+                        </div>
+                    </div>
+                    <span class="font-headline-sm text-primary">$28</span>
+                </div>
+                <div class="group flex items-center justify-between py-md border-b border-outline-variant/20 hover:bg-surface-bright/10 px-base transition-all">
+                    <div class="flex items-center gap-md">
+                        <span class="font-label-caps text-outline text-xs">02</span>
+                        <div>
+                            <h5 class="font-headline-sm text-white group-hover:text-primary transition-colors">Truffle-Glazed Forest Mushrooms</h5>
+                            <p class="font-body-md text-on-surface-variant">Wild foraging selection, cauliflower silk, shaved Perigord truffle.</p>
+                        </div>
+                    </div>
+                    <span class="font-headline-sm text-primary">$42</span>
+                </div>
+                <div class="group flex items-center justify-between py-md border-b border-outline-variant/20 hover:bg-surface-bright/10 px-base transition-all">
+                    <div class="flex items-center gap-md">
+                        <span class="font-label-caps text-outline text-xs">03</span>
+                        <div>
+                            <h5 class="font-headline-sm text-white group-hover:text-primary transition-colors">Charred Leek &amp; Saffron Risotto</h5>
+                            <p class="font-body-md text-on-surface-variant">Acquerello rice, confit leek hearts, Persian saffron threads.</p>
+                        </div>
+                    </div>
+                    <span class="font-headline-sm text-primary">$36</span>
+                </div>
+            </div>
+            <div class="mt-xl text-center">
+                <button class="text-primary font-label-caps text-label-caps uppercase tracking-[0.3em] hover:opacity-70 border-b border-primary/30 pb-1">View Full Seasonal Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW INTERACTIVE RESERVATION WIZARD SECTION -->
+    <section class="py-xl bg-surface-container-lowest border-t border-outline-variant/10 relative" id="booking">
+        <div class="max-w-4xl mx-auto px-margin-mobile text-center">
+            
+            <div id="booking-intro">
+                <p class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase mb-sm">Secure Your Place</p>
+                <h3 class="font-display-lg text-[36px] md:text-[52px] text-white mb-lg leading-tight">An Unforgettable Culinary<br/>Journey Awaits</h3>
+                <div class="w-16 h-[1px] bg-primary mx-auto mb-xl"></div>
+            </div>
+
+            <!-- Wizard Card Container -->
+            <div class="bg-surface border border-outline-variant/20 p-md md:p-xl rounded-lg shadow-2xl max-w-2xl mx-auto text-left relative overflow-hidden transition-all duration-500 min-h-[420px]" id="booking-card">
+                
+                <!-- Progress Indicator -->
+                <div class="flex items-center justify-between mb-lg border-b border-outline-variant/10 pb-sm" id="wizard-progress">
+                    <span class="font-label-caps text-label-caps text-primary uppercase" id="progress-step-text">Step 1: Choose Party & Time</span>
+                    <span class="font-body-md text-on-surface-variant" id="progress-step-frac">1 of 3</span>
+                </div>
+
+                <!-- STEP 1: PARTY SIZE, DATE, TIME -->
+                <div class="space-y-lg transition-all duration-300" id="step-1">
+                    <!-- Guest Selector -->
+                    <div>
+                        <label class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant block mb-sm">Number of Guests</label>
+                        <div class="grid grid-cols-4 sm:grid-cols-8 gap-xs" id="guest-selector-grid">
+                            <!-- Buttons 1-8 dynamically injected or static -->
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface active" data-value="2">2</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="3">3</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="4">4</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="5">5</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="6">6</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="7">7</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="8">8</button>
+                            <button type="button" class="guest-btn border border-outline-variant/30 bg-surface-container py-xs text-center font-headline-sm text-sm hover:border-primary transition-all text-on-surface" data-value="10">10</button>
+                        </div>
+                    </div>
+
+                    <!-- Date Selector Cards -->
+                    <div>
+                        <label class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant block mb-sm">Select Date</label>
+                        <div class="flex gap-sm overflow-x-auto pb-xs scrollbar-none" id="date-cards-scroll">
+                            <!-- Populated in JS (Today, Tomorrow, next 5 days) -->
+                        </div>
+                    </div>
+
+                    <!-- Time Selector chips -->
+                    <div>
+                        <label class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant block mb-sm">Preferred Dining Time</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm" id="time-selector-grid">
+                            <button type="button" class="time-btn border border-outline-variant/30 bg-surface-container py-sm text-center font-body-md text-xs hover:border-primary transition-all text-on-surface" data-value="12:30 PM">12:30 PM (Lunch)</button>
+                            <button type="button" class="time-btn border border-outline-variant/30 bg-surface-container py-sm text-center font-body-md text-xs hover:border-primary transition-all text-on-surface" data-value="1:30 PM">1:30 PM (Lunch)</button>
+                            <button type="button" class="time-btn border border-outline-variant/30 bg-surface-container py-sm text-center font-body-md text-xs hover:border-primary transition-all text-on-surface" data-value="6:00 PM">6:00 PM (Dinner)</button>
+                            <button type="button" class="time-btn border border-outline-variant/30 bg-surface-container py-sm text-center font-body-md text-xs hover:border-primary transition-all text-on-surface active" data-value="7:30 PM">7:30 PM (Dinner)</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-sm flex justify-end">
+                        <button type="button" class="gold-border-btn px-lg py-sm font-label-caps text-label-caps uppercase tracking-widest flex items-center gap-xs" id="to-step-2">
+                            SELECT TABLE <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: INTERACTIVE SEATING LAYOUT MAP -->
+                <div class="space-y-lg transition-all duration-300 hidden" id="step-2">
+                    <div>
+                        <p class="font-body-md text-sm text-on-surface-variant mb-md">Click a table in the seating arrangement to secure your location. Gold indicates selection; grey boxes are reserved.</p>
+                        
+                        <!-- Visual Seating Grid Map -->
+                        <div class="border border-outline-variant/10 rounded bg-surface-container-lowest p-md flex flex-col items-center gap-md relative" id="seating-layout-canvas">
+                            
+                            <!-- Legend -->
+                            <div class="flex justify-center gap-md text-[11px] font-label-caps text-on-surface-variant pb-xs border-b border-outline-variant/5 w-full">
+                                <span class="flex items-center gap-xs"><span class="w-3 h-3 border border-outline-variant bg-surface rounded"></span> Available</span>
+                                <span class="flex items-center gap-xs"><span class="w-3 h-3 bg-primary rounded"></span> Selected</span>
+                                <span class="flex items-center gap-xs"><span class="w-3 h-3 bg-surface-container-high rounded opacity-40"></span> Reserved</span>
+                            </div>
+
+                            <!-- Room Schematic Layout -->
+                            <div class="relative w-full max-w-md h-[220px] border border-outline-variant/5 rounded bg-surface/50 grid grid-cols-12 grid-rows-6 gap-xs p-sm text-center overflow-hidden">
+                                <!-- Stage/Garden representation -->
+                                <div class="col-span-12 row-span-1 border border-primary/20 bg-primary/5 flex items-center justify-center font-label-caps text-[9px] tracking-widest text-primary/70">
+                                    THE SOUL KITCHEN &amp; GARDEN VIEW
+                                </div>
+                                
+                                <!-- Tables Layout Grid (Dynamic Buttons) -->
+                                <!-- Window Booths -->
+                                <button type="button" class="table-map-node col-span-3 row-span-2 col-start-1 row-start-3 border border-outline-variant/30 rounded flex flex-col items-center justify-center p-xs gap-xs hover:border-primary transition-all" data-id="T1" data-label="Window Booth 1" data-capacity="4">
+                                    <span class="font-label-caps text-[9px] text-outline">BOOTH 1</span>
+                                    <span class="text-[10px] text-on-surface-variant">Table 1</span>
+                                </button>
+                                <button type="button" class="table-map-node col-span-3 row-span-2 col-start-5 row-start-3 border border-outline-variant/30 rounded flex flex-col items-center justify-center p-xs gap-xs hover:border-primary transition-all" data-id="T2" data-label="Window Booth 2" data-capacity="4">
+                                    <span class="font-label-caps text-[9px] text-outline">BOOTH 2</span>
+                                    <span class="text-[10px] text-on-surface-variant">Table 2</span>
+                                </button>
+                                <button type="button" class="table-map-node col-span-3 row-span-2 col-start-9 row-start-3 border border-outline-variant/30 rounded flex flex-col items-center justify-center p-xs gap-xs hover:border-primary transition-all opacity-45 cursor-not-allowed bg-surface-container-high" data-id="T3" data-label="Window Booth 3" data-capacity="4" disabled>
+                                    <span class="font-label-caps text-[9px] text-outline">BOOTH 3</span>
+                                    <span class="text-[10px] text-on-surface-variant">Reserved</span>
+                                </button>
+
+                                <!-- Central Tables -->
+                                <button type="button" class="table-map-node col-span-2 row-span-2 col-start-2 row-start-5 border border-outline-variant/30 rounded flex flex-col items-center justify-center p-xs hover:border-primary transition-all" data-id="T4" data-label="Central Table 4" data-capacity="2">
+                                    <span class="font-label-caps text-[9px] text-outline font-bold">C4</span>
+                                </button>
+                                <button type="button" class="table-map-node col-span-2 row-span-2 col-start-5 row-start-5 border border-outline-variant/30 rounded flex flex-col items-center justify-center p-xs hover:border-primary transition-all" data-id="T5" data-label="Central Table 5" data-capacity="2">
+                                    <span class="font-label-caps text-[9px] text-outline font-bold">C5</span>
+                                </button>
+                                <button type="button" class="table-map-node col-span-2 row-span-2 col-start-8 row-start-5 border border-outline-variant/30 rounded flex flex-col items-center justify-center p-xs hover:border-primary transition-all" data-id="T6" data-label="Central Table 6" data-capacity="2">
+                                    <span class="font-label-caps text-[9px] text-outline font-bold">C6</span>
+                                </button>
+                                
+                                <!-- Chef's Table Bar -->
+                                <button type="button" class="table-map-node col-span-3 row-span-2 col-start-10 row-start-5 border border-primary/40 rounded flex flex-col items-center justify-center p-xs bg-primary/5 hover:border-primary transition-all" data-id="T7" data-label="Chef's Table VIP" data-capacity="6">
+                                    <span class="font-label-caps text-[9px] text-primary">CHEF VIP</span>
+                                    <span class="text-[9px] text-outline">Table 7</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Selected Table Summary -->
+                            <div class="w-full flex items-center justify-between px-xs text-sm">
+                                <span class="text-on-surface-variant">Selected Seating:</span>
+                                <span class="font-headline-sm text-primary" id="selected-table-txt">None (Please select)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-sm flex justify-between">
+                        <button type="button" class="text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest flex items-center gap-xs" id="back-to-step-1">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span> Back
+                        </button>
+                        <button type="button" class="gold-border-btn px-lg py-sm font-label-caps text-label-caps uppercase tracking-widest flex items-center gap-xs" id="to-step-3" disabled>
+                            GUEST DETAILS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: GUEST PERSONAL DETAILS -->
+                <form class="space-y-lg transition-all duration-300 hidden" id="step-3" onsubmit="event.preventDefault();">
+                    <div class="space-y-md">
+                        <div>
+                            <label for="guest-name" class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant block mb-xs">Full Name</label>
+                            <input type="text" id="guest-name" required class="w-full bg-surface-container border border-outline-variant/30 text-white rounded p-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm font-body-md" placeholder="Enter guest name"/>
+                        </div>
+                        <div>
+                            <label for="guest-email" class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant block mb-xs">Email Address</label>
+                            <input type="email" id="guest-email" required class="w-full bg-surface-container border border-outline-variant/30 text-white rounded p-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm font-body-md" placeholder="name@domain.com"/>
+                        </div>
+                        <div>
+                            <label for="guest-notes" class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant block mb-xs">Dietary Requests / Notes</label>
+                            <textarea id="guest-notes" rows="2" class="w-full bg-surface-container border border-outline-variant/30 text-white rounded p-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm font-body-md" placeholder="Any allergy or celebration notes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Summary box -->
+                    <div class="bg-surface-container p-sm rounded border border-outline-variant/10 text-xs space-y-xs font-body-md text-on-surface-variant">
+                        <div class="flex justify-between"><span class="uppercase font-label-caps text-[10px]">Dining Date:</span><span class="text-white" id="summary-date">Jul 4, 2026</span></div>
+                        <div class="flex justify-between"><span class="uppercase font-label-caps text-[10px]">Guests & Time:</span><span class="text-white" id="summary-guests-time">2 Guests at 7:30 PM</span></div>
+                        <div class="flex justify-between"><span class="uppercase font-label-caps text-[10px]">Table Reserved:</span><span class="text-primary font-bold" id="summary-table">Booth 1 (Table 1)</span></div>
+                    </div>
+
+                    <div class="pt-sm flex justify-between">
+                        <button type="button" class="text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest flex items-center gap-xs" id="back-to-step-2">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span> Back
+                        </button>
+                        <button type="submit" class="bg-primary hover:bg-surface-tint text-on-primary px-xl py-sm font-label-caps text-label-caps uppercase tracking-[0.2em]" id="confirm-booking-btn">
+                            CONFIRM RESERVATION
+                        </button>
+                    </div>
+                </form>
+
+                <!-- STEP 4: SUCCESS PASS STATE -->
+                <div class="space-y-lg transition-all duration-500 hidden text-center" id="step-4">
+                    
+                    <!-- Golden ticket pass container -->
+                    <div class="relative bg-gradient-to-br from-[#1a1a1a] to-[#201f1f] border-2 border-primary/50 rounded-xl p-md shadow-2xl mx-auto max-w-sm text-left overflow-hidden TicketPass transition-all duration-700 delay-100 opacity-0 transform translate-y-8" id="ticket-pass-element">
+                        <!-- Top header -->
+                        <div class="flex justify-between items-center border-b border-primary/20 pb-sm mb-sm">
+                            <div>
+                                <h4 class="font-display-lg text-primary text-sm tracking-widest">THE TASTE MASTERS</h4>
+                                <p class="text-[9px] font-label-caps text-outline uppercase tracking-widest">FINE VEGETARIAN GASTRONOMY</p>
+                            </div>
+                            <span class="material-symbols-outlined text-primary text-3xl opacity-80">restaurant_menu</span>
+                        </div>
+                        
+                        <!-- Guest & code -->
+                        <div class="grid grid-cols-2 gap-sm mb-sm text-xs font-body-md">
+                            <div>
+                                <p class="text-outline uppercase font-label-caps text-[9px] tracking-widest">GUEST</p>
+                                <p class="text-white font-bold" id="ticket-guest-name">John Doe</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-outline uppercase font-label-caps text-[9px] tracking-widest">RESERVATION CODE</p>
+                                <p class="text-primary font-bold font-mono" id="ticket-code">TM-7482-X</p>
+                            </div>
+                        </div>
+
+                        <!-- Date & Seating -->
+                        <div class="grid grid-cols-2 gap-sm mb-md text-xs font-body-md border-t border-b border-primary/10 py-xs">
+                            <div>
+                                <p class="text-outline uppercase font-label-caps text-[9px] tracking-widest">DATE &amp; TIME</p>
+                                <p class="text-white font-bold" id="ticket-datetime">Sat, Jul 4 @ 7:30 PM</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-outline uppercase font-label-caps text-[9px] tracking-widest">TABLE / SEATING</p>
+                                <p class="text-primary font-bold" id="ticket-table">Booth 1 (T1)</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom details & QR code -->
+                        <div class="flex justify-between items-end">
+                            <div class="space-y-xs">
+                                <p class="text-[9px] font-label-caps text-outline uppercase tracking-widest flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[10px] text-green-400">check_circle</span> RESERVATION SECURED
+                                </p>
+                                <p class="text-[9px] font-body-md text-on-surface-variant">Please present this pass upon arrival. Table held for 15 minutes.</p>
+                            </div>
+                            <!-- Mock QR Code in SVG -->
+                            <div class="bg-white p-1 rounded-sm shadow-md flex items-center justify-center">
+                                <svg width="56" height="56" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-black">
+                                    <path d="M0 0h7v7H0V0zm2 2v3h3V2H2zm5-2h1v1H7V0zM0 8h3v1H0V8zm4 0h3v1H4V8zM0 10h1v1H0v-1zm2 0h2v1H2v-1zm4 0h3v1H6v-1zm-6 2h7v7H0v-7zm2 2v3h3v-3H2zm7-4h1v2H9v-2zm0 3h1v1H9v-1zm1-5h1v1h-1V3zm2-3h2v1h-2V0zm3 0h3v2h-3V0zm4 0h3v7h-7V0zm2 2v3h3V2h-3zm-9 6h1v1h-1V8zm3 0h1v1h-1V8zm2 0h1v1h-1V8zm3 0h2v1h-2V8zm-8 2h1v2h-1v-2zm2 0h1v1h-1v-1zm3 0h2v1h-2v-1zm3 0h1v1h-1v-1zm-9 2h2v1h-2v-1zm3 0h1v2h-1v-2zm1 0h2v1h-2v-1zm3 0h2v2h-2v-2zm-6 2h1v1h-1v-1zm3 0h1v1h-1v-1zm-3 2h2v1h-2v-1zm3 0h2v1h-2v-1zm-8 4h7v7H0v-7zm2 2v3h3v-3H2zm7-4h1v1H9v-1zm2 0h3v1h-3v-1zm4 0h1v1h-1v-1zm2 0h3v2h-3v-2zm-9 2h2v1H9v-1zm5 0h1v1h-1v-1zm2 0h1v1h-1v-1zm-6 2h2v1H8v-1zm3 0h1v1h-1v-1zm2 0h2v1h-2v-1zm3 0h2v1h-2v-1z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reset booking -->
+                    <div class="pt-sm space-y-md">
+                        <p class="font-body-md text-sm text-on-surface-variant max-w-sm mx-auto">A confirmation email has been dispatched with detailed directions and private concierge instructions.</p>
+                        <button type="button" class="gold-border-btn px-lg py-sm font-label-caps text-label-caps uppercase tracking-widest" id="booking-reset-btn">
+                            BOOK ANOTHER EXPERIENCE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer: Clean & Minimalist -->
+<footer class="bg-black py-xl border-t border-outline-variant/10 px-margin-mobile md:px-margin-desktop">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-xl">
+        <div class="space-y-md text-left">
+            <h2 class="font-display-lg text-headline-md text-primary">THE TASTE MASTERS</h2>
+            <div class="space-y-xs">
+                <p class="font-body-md text-on-surface-variant">1221 Gastronomy Avenue, Culinary District, NY</p>
+                <p class="font-body-md text-on-surface-variant">+1 (555) 010-8888 • concierge@tastemasters.com</p>
+            </div>
+        </div>
+        <div class="flex flex-col md:flex-row gap-lg items-start md:items-center">
+            <nav class="flex gap-md font-label-caps text-label-caps text-on-surface-variant uppercase">
+                <a class="hover:text-primary transition-colors" href="#philosophy">Sustainability</a>
+                <a class="hover:text-primary transition-colors" href="#atmosphere">Press</a>
+                <a class="hover:text-primary transition-colors" href="#">Legal</a>
+            </nav>
+            <div class="flex gap-md">
+                <a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:border-primary transition-colors text-on-surface-variant hover:text-primary" href="#">
+                    <span class="material-symbols-outlined text-lg">share</span>
+                </a>
+                <a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:border-primary transition-colors text-on-surface-variant hover:text-primary" href="#">
+                    <span class="material-symbols-outlined text-lg">location_on</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-xl pt-lg border-t border-outline-variant/5 text-left">
+        <p class="font-label-caps text-[10px] text-outline uppercase tracking-[0.2em]">© 2026 THE TASTE MASTERS. EXCELLENCE IN PLANT-BASED GASTRONOMY.</p>
+    </div>
+</footer>
+
+<!-- App Script Links -->
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* Custom Styles for The Taste Masters Portal */
+
+/* Base Font Settings & Color Variables */
+:root {
+    --gold: #D4AF37;
+    --gold-dim: #f2ca50;
+    --bg-dark: #0D0D0D;
+    --surface-dark: #131313;
+    --carbon: #1A1A1A;
+    --outline: #99907c;
+    --outline-variant: #4d4635;
+    --text-color: #e5e2e1;
+    --text-muted: #d0c5af;
+}
+
+/* Material Symbols Outlined Custom Rules */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Reset and Globals */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    overflow-x: hidden;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0e0e0e;
+}
+::-webkit-scrollbar-thumb {
+    background: #353534;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* Scrollbar hiding utility */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Glassmorphism Navigation and Buttons */
+.gold-border-btn {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background-color: transparent;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gold-border-btn:hover:not(:disabled) {
+    background-color: var(--gold);
+    color: #131313;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+}
+.gold-border-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.text-stroke-gold {
+    -webkit-text-stroke: 1px var(--gold);
+    color: transparent;
+}
+
+/* Booking Step buttons styling */
+.guest-btn, .time-btn {
+    border: 1px solid rgba(153, 144, 124, 0.2);
+    color: var(--text-color);
+    background-color: rgba(32, 31, 31, 0.6);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.guest-btn:hover, .time-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.guest-btn.active, .time-btn.active {
+    background-color: var(--gold);
+    color: #131313 !important;
+    border-color: var(--gold);
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Date Selector Cards */
+.date-card {
+    flex: 0 0 75px;
+    border: 1px solid rgba(153, 144, 124, 0.2);
+    background-color: rgba(32, 31, 31, 0.6);
+    border-radius: 6px;
+    padding: 12px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+.date-card:hover {
+    border-color: var(--gold);
+}
+.date-card.active {
+    border-color: var(--gold);
+    background-color: rgba(212, 175, 55, 0.08);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2) inset, 0 0 10px rgba(212, 175, 55, 0.1);
+}
+.date-card.active .date-num,
+.date-card.active .date-day {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* Visual Seating Layout Elements */
+.table-map-node {
+    background-color: rgba(28, 27, 27, 0.8);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    user-select: none;
+}
+.table-map-node:hover:not(:disabled) {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    transform: scale(1.02);
+}
+.table-map-node.selected {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #131313 !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+.table-map-node.selected span {
+    color: #131313 !important;
+    font-weight: 700;
+}
+.table-map-node:disabled {
+    background-color: rgba(71, 71, 70, 0.2) !important;
+    border-color: rgba(77, 70, 53, 0.2) !important;
+    opacity: 0.35 !important;
+    cursor: not-allowed;
+}
+
+/* Premium Digital Boarding Pass Ticket */
+.TicketPass {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    background-image: radial-gradient(circle at 0% 50%, transparent 10px, rgba(26, 26, 26, 0.95) 11px), 
+                      radial-gradient(circle at 100% 50%, transparent 10px, rgba(26, 26, 26, 0.95) 11px);
+    background-size: 100% 100%;
+}
+
+.TicketPass::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    right: 12px;
+    border-top: 1px dashed rgba(212, 175, 55, 0.25);
+    height: 1px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Mobile drawer backdrop */
+#mobile-nav-backdrop.show {
+    display: block;
+    opacity: 1;
+}
+
+/* Custom bounce details */
+@keyframes goldGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.1); }
+    50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+}
+
+#booking-card {
+    animation: goldGlow 6s infinite ease-in-out;
+}
